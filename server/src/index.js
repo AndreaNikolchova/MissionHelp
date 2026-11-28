@@ -41,8 +41,8 @@ const PORT = process.env.PORT || 4000;
 connectDB()
   .then(async () => {
     await ensureAdmin();
-    app.listen(PORT, () => {
-      console.log(`🚀 API слуша на http://localhost:${PORT}`);
+    app.listen(PORT, '0.0.0.0', () => {
+      console.log(`🚀 API слуша на http://localhost:${PORT} (и в LAN)`);
       console.log(`   Health: http://localhost:${PORT}/api/health`);
     });
   })

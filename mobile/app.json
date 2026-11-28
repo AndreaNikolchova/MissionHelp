@@ -1,0 +1,55 @@
+{
+  "expo": {
+    "name": "Мисия: Подкрепа",
+    "slug": "mission-help",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#1d445d"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "Нужна е камера за верификация с лична карта и селфи.",
+        "NSPhotoLibraryUsageDescription": "Нужен е достъп до галерията за снимки при верификация.",
+        "NSLocationWhenInUseUsageDescription": "Локацията се ползва за заявки наблизо."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#1d445d",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": [
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Нужен е достъп до галерията за верификация.",
+          "cameraPermission": "Нужна е камера за верификация."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Локацията се ползва за заявки наблизо."
+        }
+      ]
+    ]
+  }
+}
