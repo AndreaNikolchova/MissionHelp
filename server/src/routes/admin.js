@@ -3,6 +3,7 @@ import { User } from '../models/User.js';
 import { Event, CATEGORIES, SENSITIVE_CATEGORIES } from '../models/Event.js';
 import { Verification } from '../models/Verification.js';
 import { requireAuth, requireRole } from '../middleware/auth.js';
+import { sendVerifiedEmail } from '../utils/mail.js';
 
 const router = Router();
 
@@ -94,6 +95,9 @@ router.post('/verifications/:id/review', async (req, res) => {
     user.verificationStatus = v.status;
     user.verificationLevel = v.status === 'approved' ? 'verified' : 'basic';
     await user.save();
+    if (decision === 'approve') {
+      sendVerifiedEmail(user).catch(() => {});
+    }
   }
 
   res.json({ verification: v, user: user?.toPublic() });

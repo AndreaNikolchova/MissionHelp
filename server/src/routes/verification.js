@@ -4,6 +4,7 @@ import { User } from '../models/User.js';
 import { requireAuth } from '../middleware/auth.js';
 import { saveBase64Image } from '../utils/images.js';
 import { validateEGN } from '../utils/egn.js';
+import { sendVerifiedEmail } from '../utils/mail.js';
 
 const router = Router();
 
@@ -67,6 +68,10 @@ router.post('/', requireAuth, async (req, res) => {
     user.verificationStatus = autoApprove ? 'approved' : 'pending';
     if (autoApprove) user.verificationLevel = 'verified';
     await user.save();
+
+    if (autoApprove) {
+      sendVerifiedEmail(user).catch(() => {});
+    }
 
     res.status(201).json({
       verification,

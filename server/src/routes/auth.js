@@ -3,6 +3,7 @@ import { User } from '../models/User.js';
 import { signToken } from '../utils/jwt.js';
 import { requireAuth } from '../middleware/auth.js';
 import { isValidBgPhone, isValidPersonName, normalizeBgPhone } from '../utils/validate.js';
+import { sendWelcomeEmail } from '../utils/mail.js';
 
 const router = Router();
 
@@ -85,6 +86,9 @@ router.post('/register', async (req, res) => {
     });
     await user.setPassword(password);
     await user.save();
+
+    // Благодарствен имейл — не блокира регистрацията при SMTP грешка
+    sendWelcomeEmail(user).catch(() => {});
 
     const token = signToken(user);
     res.status(201).json({ token, user: user.toPublic() });
