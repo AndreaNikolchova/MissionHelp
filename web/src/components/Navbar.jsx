@@ -29,7 +29,7 @@ export default function Navbar() {
             </Link>
           )}
           {user && (
-            <button className="btn ghost sm" onClick={handleLogout}>
+            <button type="button" className="btn nav-logout" onClick={handleLogout}>
               Изход
             </button>
           )}

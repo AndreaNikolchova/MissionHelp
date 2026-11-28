@@ -18,7 +18,9 @@ const { Schema } = mongoose;
  */
 const userSchema = new Schema(
   {
-    name: { type: String, required: true, trim: true },
+    name: { type: String, required: true, trim: true }, // пълно име (име + фамилия)
+    firstName: { type: String, trim: true },
+    lastName: { type: String, trim: true },
     email: { type: String, required: true, unique: true, lowercase: true, trim: true },
     passwordHash: { type: String, required: true },
     phone: { type: String, trim: true },
@@ -64,6 +66,8 @@ userSchema.methods.toPublic = function () {
   return {
     id: this._id,
     name: this.name,
+    firstName: this.firstName || '',
+    lastName: this.lastName || '',
     email: this.email,
     phone: this.phone,
     city: this.city,
