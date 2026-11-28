@@ -1,0 +1,18 @@
+{
+  "name": "Мисия: Подкрепа — доброволци за възрастни",
+  "short_name": "Мисия: Подкрепа",
+  "description": "Платформа, която свързва доброволци с възрастни хора, нуждаещи се от помощ.",
+  "lang": "bg",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f6f2",
+  "theme_color": "#1d445d",
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
