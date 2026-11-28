@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router-dom';
+import { Navigate, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar.jsx';
 import Footer from './components/Footer.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
@@ -9,7 +9,6 @@ import Register from './pages/Register.jsx';
 import Events from './pages/Events.jsx';
 import EventDetail from './pages/EventDetail.jsx';
 import CreateEvent from './pages/CreateEvent.jsx';
-import Verify from './pages/Verify.jsx';
 import Dashboard from './pages/Dashboard.jsx';
 
 import AdminLayout from './pages/admin/AdminLayout.jsx';
@@ -39,14 +38,6 @@ export default function App() {
             }
           />
           <Route
-            path="/verify"
-            element={
-              <ProtectedRoute roles={['volunteer']}>
-                <Verify />
-              </ProtectedRoute>
-            }
-          />
-          <Route
             path="/dashboard"
             element={
               <ProtectedRoute>
@@ -54,6 +45,7 @@ export default function App() {
               </ProtectedRoute>
             }
           />
+          <Route path="/verify" element={<Navigate to="/dashboard#verify" replace />} />
 
           {/* Админ панел */}
           <Route

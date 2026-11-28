@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
-import { Link, Navigate } from 'react-router-dom';
+import { Link, Navigate, useLocation } from 'react-router-dom';
 import { api } from '../api.js';
 import { useAuth } from '../auth.jsx';
+import VerifyFlow from '../components/VerifyFlow.jsx';
 import { STATUS_INFO, categoryIcon, categoryLabel } from '../constants.js';
 
-function VerificationCard({ user }) {
+function VerificationCard({ user, onStart }) {
   const level = user.verificationLevel;
   const status = user.verificationStatus;
 
@@ -34,7 +35,7 @@ function VerificationCard({ user }) {
         <>
           <span className="badge red">✗ Отхвърлена</span>
           <p className="muted" style={{ marginTop: 10 }}>Опитай отново с по-ясни снимки.</p>
-          <Link to="/verify" className="btn sm">Верифицирай отново</Link>
+          <button type="button" className="btn sm" onClick={onStart}>Верифицирай отново</button>
         </>
       ) : (
         <>
@@ -42,7 +43,7 @@ function VerificationCard({ user }) {
           <p className="muted" style={{ marginTop: 10 }}>
             Верифицирай се с лична карта + селфи, за да помагаш и с чувствителни задачи.
           </p>
-          <Link to="/verify" className="btn sm">🤖 Верифицирай се с AI</Link>
+          <button type="button" className="btn sm" onClick={onStart}>Верифицирай се с AI</button>
         </>
       )}
     </div>
@@ -70,10 +71,18 @@ function EventRow({ ev, extra }) {
 
 export default function Dashboard() {
   const { user } = useAuth();
+  const location = useLocation();
   const [created, setCreated] = useState([]);
   const [assigned, setAssigned] = useState([]);
+  const [showVerify, setShowVerify] = useState(location.hash === '#verify');
   const isHelpSeeker = user?.role === 'elderly';
   const isVolunteer = user?.role === 'volunteer';
+
+  useEffect(() => {
+    if (location.hash === '#verify' && isVolunteer && user?.verificationLevel !== 'verified') {
+      setShowVerify(true);
+    }
+  }, [location.hash, isVolunteer, user?.verificationLevel]);
 
   useEffect(() => {
     if (user?.role === 'admin') return;
@@ -87,6 +96,14 @@ export default function Dashboard() {
 
   if (user?.role === 'admin') return <Navigate to="/admin" replace />;
 
+  if (isVolunteer && showVerify && user.verificationLevel !== 'verified') {
+    return (
+      <div className="container page">
+        <VerifyFlow onDone={() => setShowVerify(false)} />
+      </div>
+    );
+  }
+
   return (
     <div className="container page">
       <h1 className="title">Здравей, {user.name}! 👋</h1>
@@ -96,7 +113,7 @@ export default function Dashboard() {
 
       <div className="grid cols-2">
         {isVolunteer ? (
-          <VerificationCard user={user} />
+          <VerificationCard user={user} onStart={() => setShowVerify(true)} />
         ) : (
           <div className="card">
             <h3>Как работи</h3>

@@ -20,7 +20,6 @@ export default function Navbar() {
           <NavLink to="/events">{user?.role === 'elderly' ? 'Моите заявки' : 'Заявки'}</NavLink>
           {user?.role === 'elderly' && <NavLink to="/create">Нова заявка</NavLink>}
           {user && user.role !== 'admin' && <NavLink to="/dashboard">Моят профил</NavLink>}
-          {user?.role === 'volunteer' && <NavLink to="/verify">Верификация</NavLink>}
           {user?.role === 'admin' && <NavLink to="/admin">Админ</NavLink>}
           {!user && <NavLink to="/login">Вход</NavLink>}
           {!user && (

@@ -44,7 +44,7 @@ export default function EventDetail() {
     } catch (e) {
       if (e.data?.needsVerification) {
         setErr('Тази заявка изисква верифициран профил. Пренасочваме те към верификация…');
-        setTimeout(() => navigate('/verify'), 1500);
+        setTimeout(() => navigate('/dashboard#verify'), 1500);
       } else {
         setErr(e.message);
       }
@@ -72,7 +72,7 @@ export default function EventDetail() {
         {err?.includes('верифициран') && (
           <div className="row" style={{ marginTop: 12, flexWrap: 'wrap' }}>
             {user ? (
-              <Link to="/verify" className="btn accent">Верифицирай профила</Link>
+              <Link to="/dashboard#verify" className="btn accent">Верифицирай профила</Link>
             ) : (
               <Link to="/login" className="btn accent">Влез / регистрирай се</Link>
             )}

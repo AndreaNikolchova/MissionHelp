@@ -67,8 +67,8 @@ export default function Home() {
                 Създай заявка
               </Link>
             ) : user.role === 'volunteer' ? (
-              <Link to="/verify" className="btn ghost-light lg">
-                Верифицирай се
+              <Link to="/dashboard" className="btn ghost-light lg">
+                Моят профил
               </Link>
             ) : null}
           </div>

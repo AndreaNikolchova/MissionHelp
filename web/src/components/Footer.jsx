@@ -21,7 +21,6 @@ export default function Footer() {
           {!user && <Link to="/register">Регистрация</Link>}
           {!user && <Link to="/login">Вход</Link>}
           {user?.role === 'elderly' && <Link to="/create">Нова заявка</Link>}
-          {user?.role === 'volunteer' && <Link to="/verify">Верификация</Link>}
           {user && user.role !== 'admin' && <Link to="/dashboard">Профил</Link>}
         </nav>
 
